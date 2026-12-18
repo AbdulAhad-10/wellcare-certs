@@ -7,12 +7,40 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum CertificateType {
+  INTERNSHIP
+  EXPERIENCE
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+/// How an experience certificate describes the end of employment.
+enum EmploymentStatus {
+  LEFT      // resigned / left of own accord
+  COMPLETED // tenure or contract completed
+  CURRENT   // still employed (no end date)
+  UNSTATED  // don't mention a reason
+}
+
 model Certificate {
-  id        String   @id @default(cuid())
-  certId    String   @unique
-  fullName  String
-  startDate DateTime
-  endDate   DateTime
-  issueDate DateTime @default(now())
-  createdAt DateTime @default(now())
+  id               String            @id @default(cuid())
+  certId           String            @unique
+  type             CertificateType
+  salutation       String // Dr. | Mr. | Ms. | Mrs. | Miss
+  fullName         String
+  gender           Gender
+  relation         String // S/o | D/o | W/o
+  guardianName     String // father's / husband's name
+  designation      String? // experience only, e.g. "Physiotherapist"
+  employmentStatus EmploymentStatus? // experience only
+  startDate        DateTime
+  endDate          DateTime? // null only for currently employed staff
+  issueDate        DateTime          @default(now())
+  createdAt        DateTime          @default(now())
+  /// Set when an admin deletes the certificate. The row is kept so its ID is
+  /// never reused and its QR code reports "revoked" rather than a new person.
+  deletedAt        DateTime?
 }

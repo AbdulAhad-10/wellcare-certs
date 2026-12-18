@@ -1,13 +1,11 @@
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { formatDate } from "@/lib/format";
+import { SIGNATORY } from "@/lib/signatory";
+import { CERTIFICATE_TYPES } from "@/lib/certificate-options";
 
-function formatDate(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
-}
+// Look up the database on every scan; never serve a cached verification result.
+export const dynamic = "force-dynamic";
 
 export default async function VerifyPage({
   params,
@@ -16,9 +14,13 @@ export default async function VerifyPage({
 }) {
   const { id } = params;
 
-  const certificate = await prisma.certificate.findFirst({
+  const found = await prisma.certificate.findFirst({
     where: { OR: [{ id }, { certId: id }] },
   });
+  // A deleted certificate is reported as revoked, without the holder's details.
+  const revoked = found?.deletedAt ? found : null;
+  const certificate = revoked ? null : found;
+  const isInternship = certificate?.type === "INTERNSHIP";
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
@@ -67,24 +69,46 @@ export default async function VerifyPage({
           </p>
 
           <div className="space-y-4 divide-y divide-gray-100">
-            <div className="flex justify-between py-2">
+            <div className="flex justify-between gap-4 py-2">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
-                Intern Name
+                Certificate Type
               </span>
               <span className="text-sm font-semibold text-gray-800">
-                {certificate.fullName}
+                {CERTIFICATE_TYPES[certificate.type].label}
               </span>
             </div>
-            <div className="flex justify-between py-2">
+            <div className="flex justify-between gap-4 py-2">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
-                Internship Period
+                {isInternship ? "Intern Name" : "Employee Name"}
+              </span>
+              <span className="text-sm text-right">
+                <span className="font-semibold text-gray-800">
+                  {certificate.salutation} {certificate.fullName}
+                </span>
+                <br />
+                <span className="text-xs text-gray-500">
+                  {certificate.relation} {certificate.guardianName}
+                </span>
+              </span>
+            </div>
+            <div className="flex justify-between gap-4 py-2">
+              <span className="text-xs text-gray-400 uppercase tracking-wide">
+                Designation
+              </span>
+              <span className="text-sm text-gray-700">
+                {isInternship ? "Internee Physiotherapist" : certificate.designation}
+              </span>
+            </div>
+            <div className="flex justify-between gap-4 py-2">
+              <span className="text-xs text-gray-400 uppercase tracking-wide">
+                {isInternship ? "Internship Period" : "Period of Service"}
               </span>
               <span className="text-sm text-gray-700 text-right">
                 {formatDate(certificate.startDate)}
                 <br />
                 <span className="text-gray-400 text-xs">to</span>
                 <br />
-                {formatDate(certificate.endDate)}
+                {certificate.endDate ? formatDate(certificate.endDate) : "Present"}
               </span>
             </div>
             <div className="flex justify-between py-2">
@@ -93,6 +117,16 @@ export default async function VerifyPage({
               </span>
               <span className="text-sm text-gray-700">
                 {formatDate(certificate.issueDate)}
+              </span>
+            </div>
+            <div className="flex justify-between gap-4 py-2">
+              <span className="text-xs text-gray-400 uppercase tracking-wide">
+                Signed By
+              </span>
+              <span className="text-sm text-gray-700 text-right">
+                <span className="font-semibold text-gray-800">{SIGNATORY.name}</span>
+                <br />
+                <span className="text-xs text-gray-500">{SIGNATORY.title}</span>
               </span>
             </div>
             <div className="flex justify-between py-2">
@@ -125,13 +159,29 @@ export default async function VerifyPage({
             </div>
           </div>
 
-          <h1 className="text-xl font-bold text-gray-800 text-center mb-2">
-            Certificate Not Found
-          </h1>
-          <p className="text-sm text-gray-500 text-center">
-            No certificate was found for this ID. If you believe this is an
-            error, please contact Wellcare Physiotherapy Center directly.
-          </p>
+          {revoked ? (
+            <>
+              <h1 className="text-xl font-bold text-gray-800 text-center mb-2">
+                Certificate Revoked
+              </h1>
+              <p className="text-sm text-gray-500 text-center">
+                Certificate <span className="font-mono font-semibold text-gray-700">{revoked.certId}</span>{" "}
+                was revoked by Wellcare Physiotherapy Center
+                {revoked.deletedAt && <> on {formatDate(revoked.deletedAt)}</>} and is
+                no longer valid. Please contact the center for details.
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="text-xl font-bold text-gray-800 text-center mb-2">
+                Certificate Not Found
+              </h1>
+              <p className="text-sm text-gray-500 text-center">
+                No certificate was found for this ID. If you believe this is an
+                error, please contact Wellcare Physiotherapy Center directly.
+              </p>
+            </>
+          )}
         </div>
       )}
     </div>

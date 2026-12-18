@@ -14,18 +14,27 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
 
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
 
-    setLoading(false);
-
-    if (res.ok) {
-      router.push("/admin");
-    } else {
-      setError("Invalid password. Please try again.");
+      if (res.ok) {
+        router.push("/admin");
+        router.refresh();
+        return;
+      }
+      setError(
+        res.status === 401
+          ? "Invalid password. Please try again."
+          : "Login is unavailable. Check the server configuration."
+      );
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
   }
 
