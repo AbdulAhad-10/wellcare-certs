@@ -46,7 +46,7 @@ const EMPTY: CertificateFormValues = {
 };
 
 const inputBase =
-  "w-full border rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 bg-white focus:outline-none focus:ring-2 focus:border-transparent transition disabled:bg-slate-100 disabled:text-slate-500";
+  "w-full border rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-slate-800 placeholder-slate-400 bg-white focus:outline-none focus:ring-2 focus:border-transparent transition disabled:bg-slate-100 disabled:text-slate-500";
 const inputClass = `${inputBase} border-slate-300 focus:ring-blue-500`;
 const inputErrorClass = `${inputBase} border-red-400 bg-red-50/40 focus:ring-red-400`;
 const labelClass = "block text-sm font-semibold text-slate-700 mb-1.5";
@@ -170,10 +170,10 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
       ];
 
   return (
-    <div className="grid grid-cols-5 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-8">
       {/* Form card */}
-      <div className="col-span-3 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-100">
+      <div className="lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100">
           <h2 className="text-base font-semibold text-slate-800">
             {isEdit ? (
               <>
@@ -188,18 +188,18 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="px-6 py-6 space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="px-4 sm:px-6 py-5 sm:py-6 space-y-5">
           {/* Type */}
           <div>
             <span className={labelClass}>
               Certificate Type
               {isEdit && (
-                <span className="ml-2 text-xs font-normal text-slate-400">
+                <span className="block sm:inline sm:ml-2 mt-0.5 sm:mt-0 text-xs font-normal text-slate-400">
                   can&apos;t be changed — delete and re-issue instead
                 </span>
               )}
             </span>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {typeKeys.map((key) => (
                 <button
                   key={key}
@@ -222,7 +222,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
           </div>
 
           {/* Salutation + name */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
             <div>
               <label htmlFor="salutation" className={labelClass}>Salutation</label>
               <select
@@ -236,7 +236,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
                 ))}
               </select>
             </div>
-            <div className="col-span-3">
+            <div className="col-span-2 sm:col-span-3">
               <label htmlFor="fullName" className={labelClass}>Full Name</label>
               <input
                 id="fullName"
@@ -290,7 +290,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
           </div>
 
           {/* Relation + guardian */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
             <div className="col-span-1">
               <label htmlFor="relation" className={labelClass}>Relation</label>
               <select
@@ -306,7 +306,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
                 ))}
               </select>
             </div>
-            <div className="col-span-3">
+            <div className="col-span-2 sm:col-span-3">
               <label htmlFor="guardianName" className={labelClass}>
                 {effectiveRelation === "W/o" ? "Husband's Name" : "Father's Name"}
               </label>
@@ -328,7 +328,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
 
           {/* Experience-only */}
           {isExperience && (
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="designation" className={labelClass}>Designation</label>
                 <input
@@ -362,7 +362,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
           )}
 
           {/* Dates */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="startDate" className={labelClass}>Start Date</label>
               <input
@@ -453,8 +453,8 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
       </div>
 
       {/* Info panel */}
-      <div className="col-span-2 space-y-4">
-        <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
+      <div className="lg:col-span-2 space-y-4">
+        <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 sm:p-5">
           <h3 className="text-sm font-semibold text-blue-800 mb-3 flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -472,7 +472,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
         </div>
 
         {!isEdit && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
             <h3 className="text-sm font-semibold text-slate-700 mb-2">Certificate ID Format</h3>
             <p className="font-mono text-lg font-bold text-blue-600">
               WPC-{CERTIFICATE_TYPES[type].idCode}-{year}-XXXX
@@ -482,7 +482,7 @@ export default function CertificateForm({ mode, initial, certId }: Props) {
         )}
 
         {isExperience && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
             <h3 className="text-sm font-semibold text-slate-700 mb-2">Employment status wording</h3>
             <ul className="text-xs text-slate-500 space-y-1.5">
               <li><strong className="text-slate-700">Left / resigned:</strong> &ldquo;…is leaving / has left our organization of his own accord.&rdquo;</li>

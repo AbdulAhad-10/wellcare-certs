@@ -23,7 +23,7 @@ export default async function VerifyPage({
   const isInternship = certificate?.type === "INTERNSHIP";
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-4 py-8 sm:p-6">
       {/* Header */}
       <div className="flex flex-col items-center mb-8">
         <div className="relative w-16 h-16 mb-3">
@@ -41,7 +41,7 @@ export default async function VerifyPage({
       </div>
 
       {certificate ? (
-        <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-md p-5 sm:p-8 w-full max-w-md">
           {/* Green checkmark */}
           <div className="flex justify-center mb-5">
             <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
@@ -69,7 +69,7 @@ export default async function VerifyPage({
           </p>
 
           <div className="space-y-4 divide-y divide-gray-100">
-            <div className="flex justify-between gap-4 py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 Certificate Type
               </span>
@@ -77,7 +77,7 @@ export default async function VerifyPage({
                 {CERTIFICATE_TYPES[certificate.type].label}
               </span>
             </div>
-            <div className="flex justify-between gap-4 py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 {isInternship ? "Intern Name" : "Employee Name"}
               </span>
@@ -91,7 +91,7 @@ export default async function VerifyPage({
                 </span>
               </span>
             </div>
-            <div className="flex justify-between gap-4 py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 Designation
               </span>
@@ -99,7 +99,7 @@ export default async function VerifyPage({
                 {isInternship ? "Internee Physiotherapist" : certificate.designation}
               </span>
             </div>
-            <div className="flex justify-between gap-4 py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 {isInternship ? "Internship Period" : "Period of Service"}
               </span>
@@ -111,7 +111,7 @@ export default async function VerifyPage({
                 {certificate.endDate ? formatDate(certificate.endDate) : "Present"}
               </span>
             </div>
-            <div className="flex justify-between py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 Issue Date
               </span>
@@ -119,7 +119,7 @@ export default async function VerifyPage({
                 {formatDate(certificate.issueDate)}
               </span>
             </div>
-            <div className="flex justify-between gap-4 py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 Signed By
               </span>
@@ -129,7 +129,7 @@ export default async function VerifyPage({
                 <span className="text-xs text-gray-500">{SIGNATORY.title}</span>
               </span>
             </div>
-            <div className="flex justify-between py-2">
+            <div className="flex justify-between items-start gap-4 py-2 [&>*:first-child]:shrink-0 [&>*:first-child]:pt-0.5 [&>*:last-child]:min-w-0 [&>*:last-child]:text-right [&>*:last-child]:break-words">
               <span className="text-xs text-gray-400 uppercase tracking-wide">
                 Certificate ID
               </span>
@@ -140,7 +140,7 @@ export default async function VerifyPage({
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-md p-5 sm:p-8 w-full max-w-md">
           <div className="flex justify-center mb-5">
             <div className="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center">
               <svg

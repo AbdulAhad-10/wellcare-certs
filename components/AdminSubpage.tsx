@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function AdminSubpage({ crumb, children }: { crumb: string; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="bg-white border-b border-slate-200 px-8 py-4">
+      <header className="bg-white border-b border-slate-200 px-4 sm:px-8 py-3 sm:py-4">
         <div className="max-w-6xl mx-auto flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
             <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -18,15 +18,15 @@ export default function AdminSubpage({ crumb, children }: { crumb: string; child
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-8 py-8">
-        <div className="flex items-center gap-2 text-sm mb-6">
+      <main className="max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-8">
+        <div className="flex items-center gap-2 text-sm mb-4 sm:mb-6 min-w-0">
           <Link href="/admin" className="text-slate-400 hover:text-blue-600 transition-colors">
             Dashboard
           </Link>
           <svg className="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
-          <span className="text-slate-700 font-medium">{crumb}</span>
+          <span className="text-slate-700 font-medium truncate">{crumb}</span>
         </div>
         {children}
       </main>
